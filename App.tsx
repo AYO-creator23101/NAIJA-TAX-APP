@@ -30,6 +30,13 @@ const App: React.FC = () => {
     }
   };
 
+  const handleReset = () => {
+    setMonthlyInput('');
+    setYearlyInput('');
+    setResults(null);
+    setIsCopied(false);
+  };
+
   const handleCalculate = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     const amount = parseFloat(monthlyInput);
@@ -152,15 +159,27 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="w-full bg-green-600 hover:bg-green-700 active:scale-[0.98] text-white py-4 px-6 rounded-2xl text-lg font-bold shadow-lg shadow-green-600/20 transition-all flex items-center justify-center gap-2"
-          >
-            Calculate Tax
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-            </svg>
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <button
+              type="button"
+              onClick={handleReset}
+              className="sm:col-span-1 bg-gray-100 hover:bg-gray-200 active:scale-[0.98] text-gray-600 py-4 px-4 rounded-2xl text-sm font-bold transition-all flex items-center justify-center gap-2"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              <span className="sm:hidden">Reset Fields</span>
+            </button>
+            <button
+              type="submit"
+              className="sm:col-span-3 bg-green-600 hover:bg-green-700 active:scale-[0.98] text-white py-4 px-6 rounded-2xl text-lg font-bold shadow-lg shadow-green-600/20 transition-all flex items-center justify-center gap-2"
+            >
+              Calculate Tax
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
         </form>
       </div>
 
